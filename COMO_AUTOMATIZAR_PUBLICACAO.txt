@@ -1,0 +1,76 @@
+# Como Automatizar a Publicação de Novas Versões no GitHub
+
+Este guia explica como configurar a publicação automática de novas versões do seu aplicativo. Com esta configuração, o comando `npm run release` irá gerar o instalador, criar uma nova "Release" no GitHub e fazer o upload dos arquivos para você, tudo em um único passo.
+
+O processo é feito através de um "Personal Access Token" (Token de Acesso Pessoal) do GitHub.
+
+---
+
+## Passo 1: Gerar um Personal Access Token no GitHub
+
+1.  **Acesse as Configurações de Desenvolvedor:**
+    -   Faça login na sua conta do GitHub.
+    -   Clique na sua foto de perfil no canto superior direito e vá em **"Settings"**.
+    -   No menu à esquerda, role para baixo e clique em **"Developer settings"**.
+
+2.  **Acesse os Personal Access Tokens:**
+    -   No menu à esquerda, clique em **"Personal access tokens"**.
+    -   Selecione **"Tokens (classic)"**.
+
+3.  **Gere um Novo Token:**
+    -   Clique em **"Generate new token"** e depois em **"Generate new token (classic)"**.
+    -   **Note (Nota):** Dê um nome descritivo ao token, como "electron-builder-release".
+    -   **Expiration (Validade):** Escolha uma data de expiração. Recomenda-se 30 ou 60 dias por segurança.
+    -   **Select scopes (Permissões):** Marque a caixa de seleção **`repo`**. Isso dará ao token permissão total para gerenciar seus repositórios (o que é necessário para criar releases).
+    -   Clique em **"Generate token"** no final da página.
+
+4.  **Copie o Token:**
+    -   **MUITO IMPORTANTE:** O GitHub irá mostrar o seu token **apenas uma vez**. Copie o token imediatamente e guarde-o em um lugar seguro (como um gerenciador de senhas). Se você perder o token, terá que gerar um novo.
+
+---
+
+## Passo 2: Configurar a Variável de Ambiente no seu Computador
+
+Para que o `electron-builder` possa usar o token, você precisa configurá-lo como uma variável de ambiente no seu sistema.
+
+1.  **Abra as Configurações de Variáveis de Ambiente:**
+    -   Pressione a tecla **Windows** e digite "variáveis de ambiente".
+    -   Clique em **"Editar as variáveis de ambiente do sistema"**.
+
+2.  **Crie a Nova Variável:**
+    -   Na janela que abrir, clique no botão **"Variáveis de Ambiente..."**.
+    -   Na seção **"Variáveis de usuário"** (a de cima), clique em **"Novo..."**.
+    -   **Nome da variável:** `GH_TOKEN`
+    -   **Valor da variável:** Cole o token que você copiou do GitHub.
+    -   Clique em **"OK"** em todas as janelas para salvar.
+
+3.  **Reinicie o Terminal:**
+    -   **Importante:** Feche e abra novamente o seu terminal (VS Code, PowerShell, etc.) para que ele possa carregar a nova variável de ambiente que você criou.
+
+---
+
+## Passo 3: Modificar o Comando de Release
+
+A última coisa a fazer é dizer ao `electron-builder` para publicar a release.
+
+1.  **Abra o arquivo `package.json`**.
+
+2.  **Modifique o script `release`:**
+    -   Encontre a linha do script `release`.
+    -   Altere de:
+        `"release": "npm version patch && npm run dist"`
+    -   Para:
+        `"release": "npm version patch && electron-builder --publish always"`
+
+---
+
+## Conclusão
+
+É isso! Da próxima vez que você executar o comando `npm run release` no seu terminal, o processo será totalmente automático:
+
+1.  A versão será incrementada.
+2.  O instalador será gerado.
+3.  Uma nova release será criada no GitHub.
+4.  Os arquivos de instalação serão anexados à release.
+
+Você não precisará mais fazer o upload manual.

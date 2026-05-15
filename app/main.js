@@ -36,6 +36,34 @@ if (!gotTheLock) {
   // initialization and is ready to create browser windows.
   app.whenReady().then(() => {
     createWindow();
+    // Configura o logger para o autoUpdater
+    autoUpdater.logger = require("electron-log");
+    autoUpdater.logger.transports.file.level = "info";
+
+    // Log de eventos do autoUpdater
+    autoUpdater.on('checking-for-update', () => {
+      autoUpdater.logger.info('Verificando por atualizações...');
+    })
+    autoUpdater.on('update-available', (info) => {
+      autoUpdater.logger.info('Atualização disponível.', info);
+    })
+    autoUpdater.on('update-not-available', (info) => {
+      autoUpdater.logger.info('Nenhuma atualização disponível.', info);
+    })
+    autoUpdater.on('error', (err) => {
+      autoUpdater.logger.error('Erro no auto-updater. ' + err);
+    })
+    autoUpdater.on('download-progress', (progressObj) => {
+      let log_message = "Velocidade de download: " + progressObj.bytesPerSecond;
+      log_message = log_message + ' - Baixado ' + progressObj.percent + '%';
+      log_message = log_message + ' (' + progressObj.transferred + "/" + progressObj.total + ')';
+      autoUpdater.logger.info(log_message);
+    })
+    autoUpdater.on('update-downloaded', (info) => {
+      autoUpdater.logger.info('Atualização baixada; será instalada na próxima inicialização.');
+    });
+
+    // Inicia a verificação por atualizações
     autoUpdater.checkForUpdatesAndNotify();
 
     ipcMain.handle("start-clone", async (event, data) => {
