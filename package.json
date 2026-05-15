@@ -1,0 +1,43 @@
+{
+  "name": "mini-flowpages",
+  "version": "1.0.3",
+  "main": "app/main.js",
+  "repository": "https://github.com/jairoalm/clone-VSL-Pressel",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "release": "npm version patch && npm run dist"
+  },
+  "dependencies": {
+    "axios": "^1.16.1",
+    "cheerio": "^1.2.0",
+    "electron-updater": "^6.8.3",
+    "fs-extra": "^11.2.0",
+    "playwright": "^1.60.0",
+    "website-scraper": "^6.0.0"
+  },
+  "devDependencies": {
+    "electron": "^41.6.1",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.electron.mini-flowpages",
+    "productName": "Mini FlowPages",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "builder/**/*",
+      "config/**/*",
+      "node_modules/playwright/.local-browsers/**/*"
+    ],
+    "asar": false,
+    "win": {
+      "target": "nsis"
+    },
+    "publish": {
+      "provider": "github"
+    }
+  }
+}

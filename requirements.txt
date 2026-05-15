@@ -1,0 +1,11 @@
+# Dependências de Produção (dependencies)
+axios@^1.16.1
+cheerio@^1.2.0
+electron-updater@^6.8.3
+fs-extra@^11.2.0
+playwright@^1.60.0
+website-scraper@^6.0.0
+
+# Dependências de Desenvolvimento (devDependencies)
+electron@^41.6.1
+electron-builder@^26.8.1
